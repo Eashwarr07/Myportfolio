@@ -86,8 +86,8 @@ function endIntro(first) { if (intro.dataset.done) return; intro.dataset.done = 
 function skipIntro() { if (intro.isConnected) endIntro(); }
 $("#skipIntro").onclick = skipIntro;
 
-function boot() {
-  if (!window.gsap) { intro.remove(); $$(".h-in").forEach(e => e.style.opacity = 1); return; }
+function boot0() {
+  if (!window.gsap || !window.ScrollTrigger) { intro.remove(); $$(".h-in").forEach(e => e.style.opacity = 1); return; }
   gsap.registerPlugin(ScrollTrigger);
   if (reduce || sessionStorage.getItem("em-intro")) { intro.remove(); revealHero(); }
   else {
@@ -163,8 +163,8 @@ function scrollFx() {
   const n = low ? 350 : 1100, pos = new Float32Array(n * 3);
   for (let i = 0; i < n * 3; i += 3) { pos[i] = (Math.random() - .5) * 30; pos[i + 1] = (Math.random() - .5) * 40; pos[i + 2] = (Math.random() - .5) * 20; }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  const pts = new THREE.Points(g, new THREE.PointsMaterial({ color: 0x9DDCFF, size: .045, transparent: true, opacity: .75, depthWrite: false })); sc.add(pts);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(3, .012, 8, 120), new THREE.MeshBasicMaterial({ color: 0x397BFF, transparent: true, opacity: .5 })); ring.position.set(3, 0, -4); sc.add(ring);
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xF5D372, size: .045, transparent: true, opacity: .75, depthWrite: false })); sc.add(pts);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(3, .012, 8, 120), new THREE.MeshBasicMaterial({ color: 0xE0A82E, transparent: true, opacity: .5 })); ring.position.set(3, 0, -4); sc.add(ring);
   const size = () => { r.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }; size(); addEventListener("resize", size);
   let mx = 0, my = 0, run = true; addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
   document.addEventListener("visibilitychange", () => { run = !document.hidden; if (run) loop(); });
@@ -182,4 +182,9 @@ function scrollFx() {
     ctx.resume(); g.gain.setTargetAtTime(on ? .05 : 0, ctx.currentTime, .5);
     b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", "Toggle ambient sound (" + (on ? "on" : "off") + ")"); }; })();
 
-load().then(boot);
+function boot() {
+  const fail = e => { console.error("Portfolio animation error:", e); document.body.style.overflow = ""; if (intro.isConnected) intro.remove(); $$(".h-in").forEach(x => { x.style.opacity = 1; x.style.transform = "none"; }); $$(".rv").forEach(x => { x.style.opacity = 1; x.style.transform = "none"; }); };
+  try { boot0(); } catch (e) { fail(e); }
+  setTimeout(() => { if (intro.isConnected) fail("intro timeout"); }, 8000);
+}
+load().then(boot, boot);

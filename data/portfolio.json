@@ -1,0 +1,253 @@
+{
+  "site": {
+    "title": "Eashwaran Maheswaran | Computer Science Student",
+    "description": "Portfolio of Eashwaran Maheswaran, Bachelor of Computer Science student at Management & Science University (MSU), Malaysia."
+  },
+  "person": {
+    "firstName": "Eashwaran",
+    "lastName": "Maheswaran",
+    "initials": "EM",
+    "role": "Computer Science Student",
+    "university": "Management & Science University",
+    "tagline": "Curiosity. Creativity. Technology.",
+    "portrait": "assets/images/portrait.webp",
+    "github": "https://github.com/Eashwarr07"
+  },
+  "about": {
+    "heading": "A Curious Mind.\nA Passion for Technology.",
+    "text": "I am a Bachelor of Computer Science student at Management & Science University with an interest in artificial intelligence, application development and technology innovation. I enjoy exploring new technologies and developing practical solutions through academic and personal projects. My goal is to continuously improve my technical skills and contribute to meaningful innovations.",
+    "interests": [
+      "Artificial Intelligence",
+      "Mobile Application Development",
+      "Software Development",
+      "Technology Innovation"
+    ]
+  },
+  "education": [
+    {
+      "period": "Current",
+      "title": "Bachelor of Computer Science",
+      "institution": "Management & Science University (MSU), Malaysia",
+      "note": "Currently studying. Add intake year, expected graduation and milestones here when ready."
+    }
+  ],
+  "skills": [
+    "Flutter",
+    "Dart",
+    "Python",
+    "C++",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Firebase",
+    "SQLite",
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Data Science",
+    "Object-Oriented Analysis and Design",
+    "GitHub",
+    "Visual Studio Code"
+  ],
+  "featuredProject": {
+    "name": "JOM CLEAN",
+    "tagline": "CLEAN. SCAN. EARN.",
+    "label": "Final Year Project",
+    "overview": "JOM CLEAN is an intelligent waste reporting and reward platform designed to encourage responsible waste disposal through technology.",
+    "problem": "Improper waste disposal is common, and there is little everyday motivation or verification for people to dispose of waste responsibly.",
+    "solution": "Users photograph waste, AI classifies it, a dustbin QR code verifies disposal, and points are earned through a reward system.",
+    "disclaimer": "Rewards and commercial features are prototype concepts. No commercial partnerships or voucher redemption services are operational.",
+    "technologies": [
+      "Flutter",
+      "Dart",
+      "Firebase Authentication",
+      "Cloud Firestore",
+      "SQLite",
+      "Artificial Intelligence"
+    ],
+    "features": [
+      [
+        "AI Waste Classification",
+        "AI-based waste classification helps identify what kind of waste is being reported."
+      ],
+      [
+        "Photo Submission",
+        "Users submit a photo of the waste they are disposing of."
+      ],
+      [
+        "QR Verification",
+        "Scanning the dustbin QR code verifies that disposal took place."
+      ],
+      [
+        "Reward Points",
+        "Verified cleanups earn reward points (prototype concept)."
+      ],
+      [
+        "Leaderboard",
+        "A leaderboard encourages friendly community competition."
+      ],
+      [
+        "Cleanup History",
+        "Users can review every cleanup they have completed."
+      ],
+      [
+        "Achievements",
+        "Milestones unlock achievements as habits build."
+      ],
+      [
+        "Rewards",
+        "A rewards catalogue concept. Not an operational voucher service."
+      ],
+      [
+        "Awareness",
+        "Environmental awareness content supports responsible habits."
+      ],
+      [
+        "Admin Portal",
+        "An administrative management portal oversees users, reports and rewards."
+      ]
+    ],
+    "screenshots": [],
+    "adminScreenshot": "",
+    "video": "",
+    "repo": "",
+    "demo": ""
+  },
+  "projects": [
+    {
+      "title": "Greenie",
+      "subtitle": "Robotic Recycling Kiosk",
+      "status": "Academic System Design",
+      "description": "A conceptual robotic recycling kiosk designed to make sorting and recycling easier.",
+      "objectives": "Explore how automation can encourage recycling.",
+      "technologies": [
+        "System Design",
+        "AI",
+        "OOAD"
+      ],
+      "screenshots": [],
+      "repo": "",
+      "demo": ""
+    },
+    {
+      "title": "EcoMeal AI",
+      "subtitle": "Food Waste Reduction",
+      "status": "Academic Project",
+      "description": "An academic project exploring how AI can help reduce food waste.",
+      "objectives": "Reduce food waste through smarter insight.",
+      "technologies": [
+        "AI",
+        "Data Science"
+      ],
+      "screenshots": [],
+      "repo": "",
+      "demo": ""
+    },
+    {
+      "title": "SmartHub",
+      "subtitle": "AI Campus Canteen Optimisation",
+      "status": "Academic Project",
+      "description": "An academic project on using AI to optimise campus canteen operations.",
+      "objectives": "Improve canteen efficiency and reduce waiting.",
+      "technologies": [
+        "AI",
+        "Data Science"
+      ],
+      "screenshots": [],
+      "repo": "",
+      "demo": ""
+    },
+    {
+      "title": "SA-LFS",
+      "subtitle": "AI Lost and Found System",
+      "status": "Academic System Design",
+      "description": "An academic system design for an AI-assisted lost and found platform.",
+      "objectives": "Help people recover lost items faster.",
+      "technologies": [
+        "AI",
+        "System Design",
+        "OOAD"
+      ],
+      "screenshots": [],
+      "repo": "",
+      "demo": ""
+    },
+    {
+      "title": "Cyberbullying Detection",
+      "subtitle": "Text-Based NLP Project",
+      "status": "NLP Project",
+      "description": "A text-based natural language processing project for detecting cyberbullying.",
+      "objectives": "Identify harmful messages using NLP.",
+      "technologies": [
+        "Python",
+        "Machine Learning",
+        "NLP"
+      ],
+      "screenshots": [],
+      "repo": "",
+      "demo": ""
+    },
+    {
+      "title": "Simple POS System",
+      "subtitle": "Sales Tracking Application",
+      "status": "Application Project",
+      "description": "A simple point-of-sale application for tracking sales.",
+      "objectives": "Provide easy sales recording and tracking.",
+      "technologies": [
+        "Application Development"
+      ],
+      "screenshots": [],
+      "repo": "",
+      "demo": ""
+    }
+  ],
+  "achievements": [],
+  "certificates": [
+    {
+      "title": "Certificate placeholder 1",
+      "image": ""
+    },
+    {
+      "title": "Certificate placeholder 2",
+      "image": ""
+    },
+    {
+      "title": "Certificate placeholder 3",
+      "image": ""
+    },
+    {
+      "title": "Certificate placeholder 4",
+      "image": ""
+    },
+    {
+      "title": "Certificate placeholder 5",
+      "image": ""
+    },
+    {
+      "title": "Certificate placeholder 6",
+      "image": ""
+    }
+  ],
+  "leadership": [
+    {
+      "title": "MaMo Chai",
+      "description": "A small student business involving tea and food products, where I learn how ideas become something real.",
+      "skills": [
+        "Teamwork",
+        "Leadership",
+        "Communication",
+        "Business Planning",
+        "Problem-Solving"
+      ],
+      "photos": []
+    }
+  ],
+  "contact": {
+    "heading": "LET'S BUILD SOMETHING MEANINGFUL.",
+    "email": "",
+    "linkedin": "",
+    "github": "https://github.com/Eashwarr07",
+    "social": [],
+    "internship": ""
+  },
+  "resume": "assets/documents/resume.pdf"
+}

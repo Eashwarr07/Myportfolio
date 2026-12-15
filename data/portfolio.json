@@ -10,8 +10,7 @@
     "role": "Computer Science Student",
     "university": "Management & Science University",
     "tagline": "Curiosity. Creativity. Technology.",
-    "portrait": "assets/images/portrait.webp",
-    "github": "https://github.com/Eashwarr07"
+    "portrait": "assets/images/portrait.webp"
   },
   "about": {
     "heading": "A Curious Mind.\nA Passion for Technology.",
@@ -25,10 +24,10 @@
   },
   "education": [
     {
-      "period": "Current",
+      "period": "2024 – Expected December 2027",
       "title": "Bachelor of Computer Science",
       "institution": "Management & Science University (MSU), Malaysia",
-      "note": "Currently studying. Add intake year, expected graduation and milestones here when ready."
+      "note": "Currently studying. Previously completed a Foundation in Arts at UNIRAZAK (CGPA 3.22)."
     }
   ],
   "skills": [
@@ -52,7 +51,7 @@
     "name": "JOM CLEAN",
     "tagline": "CLEAN. SCAN. EARN.",
     "label": "Final Year Project",
-    "overview": "JOM CLEAN is an intelligent waste reporting and reward platform designed to encourage responsible waste disposal through technology.",
+    "overview": "An AI-powered mobile application designed to encourage responsible waste disposal through image classification, QR code verification and a digital reward system. Developed using Flutter, Firebase and SQLite, with a separate administrative portal.",
     "problem": "Improper waste disposal is common, and there is little everyday motivation or verification for people to dispose of waste responsibly.",
     "solution": "Users photograph waste, AI classifies it, a dustbin QR code verifies disposal, and points are earned through a reward system.",
     "disclaimer": "Rewards and commercial features are prototype concepts. No commercial partnerships or voucher redemption services are operational.",
@@ -114,28 +113,43 @@
   },
   "projects": [
     {
-      "title": "Greenie",
-      "subtitle": "Robotic Recycling Kiosk",
-      "status": "Academic System Design",
-      "description": "A conceptual robotic recycling kiosk designed to make sorting and recycling easier.",
-      "objectives": "Explore how automation can encourage recycling.",
+      "category": "Software Development & Personal Projects",
+      "title": "MaMo Chai – Point of Sale (POS) System",
+      "subtitle": "Sales management for a small food and beverage business",
+      "status": "Personal Project",
+      "description": "A digital sales management system designed to simplify order processing, quantity management and payment tracking for a small food and beverage business. Supports transaction recording and QR-based payment workflows.",
+      "objectives": "",
       "technologies": [
-        "System Design",
-        "AI",
-        "OOAD"
+        "HTML"
       ],
       "screenshots": [],
       "repo": "",
       "demo": ""
     },
     {
-      "title": "EcoMeal AI",
-      "subtitle": "Food Waste Reduction",
-      "status": "Academic Project",
-      "description": "An academic project exploring how AI can help reduce food waste.",
-      "objectives": "Reduce food waste through smarter insight.",
+      "category": "Software Development & Personal Projects",
+      "title": "Cloud Computing – Static Website Development and Hosting",
+      "subtitle": "Static website deployed on cloud infrastructure",
+      "status": "Cloud Computing Project",
+      "description": "A cloud computing project focused on developing and deploying a static website using cloud infrastructure. Demonstrates practical knowledge of web development, cloud storage, website hosting and accessibility.",
+      "objectives": "",
       "technologies": [
-        "AI",
+        "HTML",
+        "AWS Cloud Server"
+      ],
+      "screenshots": [],
+      "repo": "",
+      "demo": ""
+    },
+    {
+      "category": "Artificial Intelligence & Data Science Projects",
+      "title": "EcoMeal AI – Intelligent Food Waste Management System",
+      "subtitle": "Reducing household food waste",
+      "status": "Academic Assignment",
+      "description": "A data-driven solution designed to reduce household food waste through expiry notifications, personalised recipe recommendations and food consumption forecasting. Incorporates predictive analytics to improve food management.",
+      "objectives": "",
+      "technologies": [
+        "Predictive Analytics",
         "Data Science"
       ],
       "screenshots": [],
@@ -143,57 +157,16 @@
       "demo": ""
     },
     {
-      "title": "SmartHub",
-      "subtitle": "AI Campus Canteen Optimisation",
-      "status": "Academic Project",
-      "description": "An academic project on using AI to optimise campus canteen operations.",
-      "objectives": "Improve canteen efficiency and reduce waiting.",
+      "category": "Artificial Intelligence & Data Science Projects",
+      "title": "SmartHub – AI-Powered Campus Canteen Management System",
+      "subtitle": "Optimising campus canteen operations",
+      "status": "Academic Assignment",
+      "description": "An intelligent canteen management solution designed to optimise food preparation, predict customer demand and minimise food waste. Incorporates natural language processing, computer vision and conversational AI.",
+      "objectives": "",
       "technologies": [
-        "AI",
-        "Data Science"
-      ],
-      "screenshots": [],
-      "repo": "",
-      "demo": ""
-    },
-    {
-      "title": "SA-LFS",
-      "subtitle": "AI Lost and Found System",
-      "status": "Academic System Design",
-      "description": "An academic system design for an AI-assisted lost and found platform.",
-      "objectives": "Help people recover lost items faster.",
-      "technologies": [
-        "AI",
-        "System Design",
-        "OOAD"
-      ],
-      "screenshots": [],
-      "repo": "",
-      "demo": ""
-    },
-    {
-      "title": "Cyberbullying Detection",
-      "subtitle": "Text-Based NLP Project",
-      "status": "NLP Project",
-      "description": "A text-based natural language processing project for detecting cyberbullying.",
-      "objectives": "Identify harmful messages using NLP.",
-      "technologies": [
-        "Python",
-        "Machine Learning",
-        "NLP"
-      ],
-      "screenshots": [],
-      "repo": "",
-      "demo": ""
-    },
-    {
-      "title": "Simple POS System",
-      "subtitle": "Sales Tracking Application",
-      "status": "Application Project",
-      "description": "A simple point-of-sale application for tracking sales.",
-      "objectives": "Provide easy sales recording and tracking.",
-      "technologies": [
-        "Application Development"
+        "Natural Language Processing",
+        "Computer Vision",
+        "Conversational AI"
       ],
       "screenshots": [],
       "repo": "",
@@ -201,32 +174,7 @@
     }
   ],
   "achievements": [],
-  "certificates": [
-    {
-      "title": "Certificate placeholder 1",
-      "image": ""
-    },
-    {
-      "title": "Certificate placeholder 2",
-      "image": ""
-    },
-    {
-      "title": "Certificate placeholder 3",
-      "image": ""
-    },
-    {
-      "title": "Certificate placeholder 4",
-      "image": ""
-    },
-    {
-      "title": "Certificate placeholder 5",
-      "image": ""
-    },
-    {
-      "title": "Certificate placeholder 6",
-      "image": ""
-    }
-  ],
+  "certificates": [],
   "leadership": [
     {
       "title": "MaMo Chai",
@@ -243,11 +191,14 @@
   ],
   "contact": {
     "heading": "LET'S BUILD SOMETHING MEANINGFUL.",
-    "email": "",
+    "email": "rollsix1@gmail.com",
+    "phone": "+60163818546",
+    "phoneDisplay": "+60 16-381 8546",
+    "location": "Rawang, Selangor, Malaysia",
     "linkedin": "",
-    "github": "https://github.com/Eashwarr07",
     "social": [],
-    "internship": ""
+    "internship": "Seeking an internship starting March 2027.",
+    "github": ""
   },
   "resume": "assets/documents/resume.pdf"
 }

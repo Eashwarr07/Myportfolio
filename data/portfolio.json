@@ -200,5 +200,6 @@
     "internship": "Seeking an internship starting March 2027.",
     "github": ""
   },
-  "resume": "assets/documents/resume.pdf"
+  "resume": "assets/documents/resume.pdf",
+  "resumePreview": "assets/documents/resume-preview.webp"
 }

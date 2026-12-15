@@ -139,3 +139,5 @@ footer{text-align:center;padding:30px 20px calc(30px + env(safe-area-inset-botto
 @media(prefers-reduced-motion:reduce){#scene i{animation:none!important}}
 
 .btn.soon{opacity:.6;cursor:default;border-style:dashed}.btn.soon:hover{box-shadow:none}.btn.soon small{display:block;font-size:.7rem;font-weight:400;color:var(--ib);letter-spacing:.08em}
+
+.sheet{display:block;width:min(720px,100%);margin:28px auto 0;background:#fff;border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 60px rgba(224,168,46,.18);transition:transform .4s,box-shadow .4s}.sheet:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 80px rgba(224,168,46,.3)}.sheet img{width:100%;height:auto;border-radius:4px}

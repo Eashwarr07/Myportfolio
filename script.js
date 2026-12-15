@@ -61,7 +61,7 @@ function build() {
   const rb = $("#resumeBox"), rp = D.resume;
   rb.innerHTML = "<p>Checking résumé…</p>";
   fetch(rp, { method: "HEAD" }).then(r => { if (!r.ok) throw 0;
-    rb.innerHTML = `<div class="btns" style="margin-top:0"><a class="btn mag primary" href="${esc(rp)}" target="_blank" rel="noopener">View Résumé</a><a class="btn mag" href="${esc(rp)}" download>Download Résumé</a></div>${innerWidth > 860 ? `<iframe src="${esc(rp)}" title="Résumé preview"></iframe>` : ""}`;
+    rb.innerHTML = `<div class="btns" style="margin-top:0"><a class="btn mag primary" href="${esc(rp)}" target="_blank" rel="noopener">View Résumé</a><a class="btn mag" href="${esc(rp)}" download>Download Résumé</a></div>${D.resumePreview ? `<a class="sheet" href="${esc(rp)}" target="_blank" rel="noopener" aria-label="Open résumé PDF"><img src="${esc(D.resumePreview)}" alt="Résumé of Eashwaran Maheswaran" loading="lazy" onerror="this.parentNode.remove()"></a>` : ""}`;
   }).catch(() => { rb.innerHTML = "<h3>Coming Soon</h3><p>My résumé is being finalised and will be available here shortly.</p>"; });
 }
 

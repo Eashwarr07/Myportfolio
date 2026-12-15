@@ -37,3 +37,7 @@ git push -u origin main
 ## Structure
 index.html · style.css · script.js · data/portfolio.json · assets/{images,projects,certificates,icons,videos,documents}
 Libraries (GSAP, ScrollTrigger, Three.js) load free from cdnjs; the site needs internet access for animation.
+
+
+## Résumé preview image
+The résumé section shows `assets/documents/resume-preview.webp` as a single sheet. When you replace `resume.pdf`, also replace the preview: export page 1 of the PDF as an image (e.g. PDF to JPG) and save it with that same name (JPG/PNG renamed to .webp will not work; set `resumePreview` in data/portfolio.json to the new file name instead).

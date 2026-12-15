@@ -8,7 +8,7 @@ const get = (o, p) => p.split(".").reduce((a, k) => a && a[k], o) || "";
 const ph = (n, t) => Array.from({ length: n }, () => `<div>${t}</div>`).join("");
 const imgs = (arr, alt) => arr.map((s, i) => `<img src="${esc(s)}" alt="${esc(alt)} ${i + 1}" loading="lazy">`).join("");
 const initials = n => { const w = n.split(/[\s-]+/); return w.length > 1 ? w.filter(x => /^[A-Za-z]/.test(x)).slice(0, 3).map(x => x[0].toUpperCase()).join("") : n.slice(0, 2); };
-const links = p => `<p class="lk">${p.repo ? `<a href="${esc(p.repo)}" target="_blank" rel="noopener">GitHub</a>` : "<span>GitHub: coming soon</span>"}${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Demo</a>` : "<span>Demo: coming soon</span>"}</p>`;
+const links = p => (p.repo || p.demo) ? `<p class="lk">${p.repo ? `<a href="${esc(p.repo)}" target="_blank" rel="noopener">Source code</a>` : ""}${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo</a>` : ""}</p>` : "";
 
 async function load() {
   try { const r = await fetch("data/portfolio.json?v=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw 0; D = await r.json(); build(); }
@@ -35,21 +35,28 @@ function build() {
   if (F.adminScreenshot) $(".lscr").innerHTML = `<img src="${esc(F.adminScreenshot)}" alt="${esc(F.name)} admin portal">`;
   if (F.video) $("#video").innerHTML = `<video src="${esc(F.video)}" controls playsinline preload="none" style="width:100%;border-radius:16px"></video>`;
 
-  $("#others").innerHTML = D.projects.map(p => `<details class="rv"><summary><span>${esc(p.title)}<small>${esc(p.subtitle)}</small></span><span class="status">${esc(p.status)}</span></summary><div class="dbody"><h4>Description</h4><p>${esc(p.description)}</p><h4>Objectives</h4><p>${esc(p.objectives)}</p><h4>Technologies</h4><ul class="chips">${(p.technologies || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul><h4>Screenshots</h4><div class="shots">${p.screenshots && p.screenshots.length ? imgs(p.screenshots, p.title) : ph(3, "Screenshot")}</div>${links(p)}</div></details>`).join("");
+  const card = p => `<details class="rv"><summary><span>${esc(p.title)}<small>${esc(p.subtitle || "")}</small></span><span class="status">${esc(p.status || "")}</span></summary><div class="dbody"><h4>Summary</h4><p>${esc(p.description)}</p>${p.objectives ? `<h4>Objectives</h4><p>${esc(p.objectives)}</p>` : ""}${(p.technologies || []).length ? `<h4>Technologies</h4><ul class="chips">${p.technologies.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${p.screenshots && p.screenshots.length ? `<h4>Screenshots</h4><div class="shots">${imgs(p.screenshots, p.title)}</div>` : ""}${links(p)}</div></details>`;
+  const grp = {}; D.projects.forEach(p => { const g = p.category || "Projects"; (grp[g] = grp[g] || []).push(p); });
+  $("#others").innerHTML = Object.entries(grp).map(([g, ps]) => `<h3 class="grp rv">${esc(g)}</h3>` + ps.map(card).join("")).join("");
   $("#skillGrid").innerHTML = D.skills.map((s, i) => { const o = typeof s === "string" ? { name: s } : s; return `<div class="sk rv" tabindex="0" style="animation-delay:${(i % 5) * -1}s">${o.icon ? `<img src="${esc(o.icon)}" alt="">` : `<b>${esc(initials(o.name))}</b>`}<span>${esc(o.name)}</span></div>`; }).join("");
 
   $("#achList").innerHTML = (D.achievements || []).map(a => `<details class="rv ach"><summary><span>${esc(a.title)}<small>${esc(a.date || "")}</small></span></summary><div class="dbody"><p>${esc(a.description || "")}</p>${a.image ? `<img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">` : ""}</div></details>`).join("");
   CERTS = D.certificates || [];
   $("#gallery").innerHTML = CERTS.map((c, i) => `<button class="cert rv" data-i="${i}" aria-label="Open ${esc(c.title)}">${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.title)}" loading="lazy">` : esc(c.title) + "<br><small>Placeholder</small>"}</button>`).join("");
 
-  $("#leadGrid").innerHTML = '<div class="lead-grid">' + D.leadership.map(l => `<div class="grid2"><div class="glass rv"><h3>${esc(l.title)}</h3><p>${esc(l.description)}</p><ul class="chips">${(l.skills || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul></div><div class="photos rv">${l.photos && l.photos.length ? imgs(l.photos, l.title) : ph(4, "Photo placeholder<br>" + esc(l.title))}</div></div>`).join("") + "</div>";
+  if (!(D.achievements || []).length && !CERTS.length) $("#achList").innerHTML = '<p class="lead rv">Certificates and achievements will be added here soon.</p>';
+  $("#leadGrid").innerHTML = '<div class="lead-grid">' + D.leadership.map(l => `<div class="${l.photos && l.photos.length ? "grid2" : ""}"><div class="glass rv"><h3>${esc(l.title)}</h3><p>${esc(l.description)}</p><ul class="chips">${(l.skills || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>${l.photos && l.photos.length ? `<div class="photos rv">${imgs(l.photos, l.title)}</div>` : ""}</div>`).join("") + "</div>";
 
-  const C = D.contact, cl = [];
-  if (C.email) cl.push(`<a class="btn mag primary" href="mailto:${esc(C.email)}">Email</a>`);
-  if (C.linkedin) cl.push(`<a class="btn mag" href="${esc(C.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
-  cl.push(`<a class="btn mag ${cl.length ? "" : "primary"}" href="${esc(C.github || D.person.github)}" target="_blank" rel="noopener">GitHub</a>`);
+  const C = D.contact, cl = [], digits = (C.phone || "").replace(/[^\d]/g, "");
+  if (C.email) cl.push(`<a class="btn mag primary" href="mailto:${esc(C.email)}">Email Me</a>`);
+  if (digits) { cl.push(`<a class="btn mag" href="tel:+${digits}">Call</a>`); cl.push(`<a class="btn mag" href="https://wa.me/${digits}" target="_blank" rel="noopener">WhatsApp</a>`); }
+  const soon = n => `<span class="btn soon" aria-disabled="true">${n} <small>Coming soon</small></span>`;
+  cl.push(C.linkedin ? `<a class="btn mag" href="${esc(C.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : soon("LinkedIn"));
+  cl.push(C.github ? `<a class="btn mag" href="${esc(C.github)}" target="_blank" rel="noopener">GitHub</a>` : soon("GitHub"));
   (C.social || []).forEach(s => cl.push(`<a class="btn mag" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`));
-  $("#contactLinks").innerHTML = cl.join("") + (C.internship ? `<p class="lead" style="width:100%;margin-top:1.4rem">${esc(C.internship)}</p>` : "");
+  $("#contactLinks").innerHTML = cl.join("");
+  const info = [["Email", C.email], ["Phone", C.phoneDisplay || C.phone], ["Location", C.location], ["Availability", C.internship]].filter(x => x[1]);
+  $("#contactInfo").innerHTML = info.map(x => `<li><small>${x[0]}</small>${esc(x[1])}</li>`).join("");
 
   const rb = $("#resumeBox"), rp = D.resume;
   rb.innerHTML = "<p>Checking résumé…</p>";
